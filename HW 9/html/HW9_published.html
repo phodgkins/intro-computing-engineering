@@ -1,0 +1,537 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   <!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      --><title>HW9_published</title><meta name="generator" content="MATLAB 9.5"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2019-04-10"><meta name="DC.source" content="HW9_published.m"><style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; } 
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style></head><body><div class="content"><h2>Contents</h2><div><ul><li><a href="#2">Problem 1</a></li><li><a href="#3">Problem 2</a></li><li><a href="#4">Problem 3</a></li><li><a href="#5">Problem 4</a></li><li><a href="#6">Problem 5</a></li><li><a href="#7">Problem 6</a></li></ul></div><pre class="codeinput"><span class="comment">% Pippa Hodgkins</span>
+<span class="comment">% ES2 HW9</span>
+<span class="comment">% 10-Apr-2019</span>
+</pre><h2 id="2">Problem 1</h2><pre class="codeinput">type(<span class="string">"MyPolyfit.m"</span>)
+</pre><pre class="codeoutput">
+function [yFit,coeff,condNum,rSq]=MyPolyfit(x,y,polyOrder,isPlotted)
+  % This function creates a polynomial fit of the order polyOrder that is
+  % fitted to the x and y vectors
+%% Code
+  % Check if isPlotted was passed into the function
+    passedValues = nargin;
+     if (passedValues == 3)
+       isPlotted = false;
+     end
+  
+  % check if the x and y vectors are the same length
+   if ((length(x) ~= length(y)) || length(x) &lt;= polyOrder) 
+     yFit = NaN;
+     coeff = NaN;
+     condNum = NaN;
+     rSq = NaN;
+   end
+   
+  % converts both x and y into column vectors
+   x = x(:);
+   y = y(:);
+   
+  % Set up the A vector   
+   for a = 0:polyOrder
+     A(:, a+1) = x.^(polyOrder - a);
+   end 
+   
+  % Calculate coefficient
+   coeff = A\y;
+   
+  % Calculate yFit
+   for b = 1:(polyOrder + 1)
+      newY(b, :) = coeff(b)*(x.^(polyOrder + 1 - b));
+   end
+   
+   if (polyOrder &gt; 0)
+     yFit = sum(newY);
+   else
+     yFit = newY;
+   end
+   
+ % Calculate R squared
+  % Calculate the total sum of squares
+    yAvg = sum(y) / length(y);
+    SStot = sum((y-yAvg).^2);
+  % Calculate SSres
+    for n = 1:length(y)
+       SSresVec(n) = y(n) - yFit(n);
+    end
+    SSres = sum(SSresVec);
+  % Calculate r^2
+    rSq = 1 - (SSres / SStot);
+    
+ % Get the condition number
+  condNum = cond(A);
+    
+ % Plot the data if isPlotted is true
+  if (isPlotted == true)
+   hold on
+     plot(x, yFit, 'b');
+     plot(x, y, 'ro');
+     title(sprintf('Poly Order %0.1f, R^2 = %0.4f', polyOrder, rSq))
+     xlabel("Independant Variable")
+     ylabel("Dependant Variable")
+   hold off
+  end
+ 
+ return
+   
+ 
+%% Discuss
+ % You need at least polyOrder+1 data points in x in order to ensure that
+ % you have another coefficient for the constant term
+</pre><h2 id="3">Problem 2</h2><pre class="codeinput">type(<span class="string">"TestPolyFit.m"</span>)
+TestPolyFit
+</pre><pre class="codeoutput">
+function [yTest,yFit]=TestPolyFit
+% This function tests the handmade MyLinefit against the Matlab polyfit
+ 
+ % Set test vector x
+  x = [1 3 4 7 8 9 10 12];
+ % Set test vector y for a 4th order polynomial
+  yTest = 3*(x.^4) + 2.3*(x.^3) + 2.7*(x.^2) + 5*x + 17;
+  
+ % Test MyPolyFit
+  [yFit,coeff,condNum,rSq] = MyPolyfit(x, yTest, 4, false);
+ 
+ % Generate the true coefficients and fit
+   trueY = polyfit(x, yTest, 4);
+   
+ % Compare the true coefficients to the manual coefficients
+  fprintf("Power\t True\t MyPolyfit\t polyfit\n");
+  fprintf("4\t 3.0\t %0.4f\t \t%0.4f\n", coeff(1), trueY(1));
+  fprintf("3\t 2.3\t %0.4f\t \t%0.4f\n", coeff(2), trueY(2));
+  fprintf("2\t 2.7\t %0.4f\t \t%0.4f\n", coeff(3), trueY(3));
+  fprintf("1\t 5.0\t %0.4f\t \t%0.4f\n", coeff(4), trueY(4));   
+   
+Power	 True	 MyPolyfit	 polyfit
+4	 3.0	 3.0000	 	3.0000
+3	 2.3	 2.3000	 	2.3000
+2	 2.7	 2.7000	 	2.7000
+1	 5.0	 5.0000	 	5.0000
+
+ans =
+
+   1.0e+04 *
+
+  Columns 1 through 7
+
+    0.0030    0.0361    0.0995    0.8176    1.3695    2.1640    3.2637
+
+  Column 8
+
+    6.6648
+
+</pre><h2 id="4">Problem 3</h2><pre class="codeinput">type(<span class="string">"Co2Fits.m"</span>)
+Co2Fits
+Co2Fits
+</pre><pre class="codeoutput">
+% Co2fits.m 
+
+%% Given Code
+data = csvread('CO2_nohdr.csv');
+
+% pull out the data
+t = data(:,4);  % time in years
+smoothedTrend = data(:,8);
+rawData = data(:,9);
+
+% find the first derivative from the smoothed data
+%  dt is difference between adjacent time steps; 
+%  it varies slightly, so average all the values
+dt = mean(diff(t)); 
+
+% 1st deriv, centered
+numericalDeriv = gradient(smoothedTrend)/dt;  
+
+figure,
+subplot(211)
+plot(t,rawData,'.',t,smoothedTrend)
+grid on
+ylabel('CO_2 PPM')
+subplot(212)
+plot(t,numericalDeriv,'Linewidth',2)
+grid on
+xlabel('Time, years')
+ylabel('Estimated derivative, PPM/year')
+
+%% Part A
+ % Fit a 3rd and 4th order polynomial to rawData
+  [tOrder, coeff3, cond3, rSq3] = MyPolyfit(t, rawData, 3);
+  [fOrder, coeff4, cond4, rSq4] = MyPolyfit(t, rawData, 4);
+  
+ % Create the tShifted vector
+  avgTime = mean(t);
+  tShifted = t - avgTime;
+  
+ % Fit a 3rd and 4th order polynomial to rawData with tShifted
+  [tOrderS, coeff3s, cond3s, rSq3s] = MyPolyfit(tShifted, rawData, 3);
+  [fOrderS, coeff4s, cond4s, rSq4s] = MyPolyfit(tShifted, rawData, 4);
+  
+ % Plot the 4th order fit and rawData
+  hold on
+   plot(tShifted, rawData, "ro")
+   plot(tShifted, fOrderS)
+   title("Raw Data vs 4th order polynomial")
+   xlabel("Years")
+   ylabel("CO_2, ppm")
+  hold off 
+  
+ % Create table comparing the four different fits
+  % Table Header
+   fprintf("PolyOrder\t Centered\t R^2\t Condition #\n")
+  % Data
+   fprintf("3\t \tno\t \t%0.4g\t %0.4g\n", rSq3, cond3)
+   fprintf("4\t \tno\t \t%0.4g\t %0.4g\n", rSq4, cond4)
+   fprintf("3\t \tyes\t \t%0.4g\t %0.4g\n", rSq3s, cond3s)
+   fprintf("4\t \tyes\t \t%0.4g\t %0.4g\n", rSq4s, cond4s)
+   
+  % Display the 4 different estimated polynomial coefficients
+   fprintf("\nThird Order non-Shifted coefficient: %0.4f %0.4f %0.4f %0.4f\n", ...
+           coeff3(1),coeff3(2),coeff3(3),coeff3(4))
+   fprintf("Fourth Order non-Shifted coefficient: %0.4f %0.4f %0.4f %0.4f %0.4f\n", ...
+           coeff4(1),coeff4(2),coeff4(3),coeff4(4), coeff4(5))
+   fprintf("Third Order Shifted coefficient: %0.4f %0.4f %0.4f %0.4f\n", ...
+           coeff3s(1),coeff3s(2),coeff3s(3),coeff3s(4))
+   fprintf("Fourth Order Shifted coefficient: : %0.4f %0.4f %0.4f %0.4f %0.4f\n", ...
+           coeff4s(1),coeff4s(2),coeff4s(3),coeff4s(4), coeff4s(5))
+   
+ %% Part B
+  % Shifted Prediction date
+   shift = 2018 - avgTime;
+   prediction = (coeff4s(1)*shift^4) + (coeff4s(2)*shift^3) + ...
+                (coeff4s(3)*shift^2) + (coeff4s(4)*shift) + coeff4s(5);
+            
+   fprintf("Predicted CO2 level: %0.4f ppm\n", prediction);
+   
+ %% Part C
+  [tenOrderS, coeff10s, cond10s, rSq10s] = MyPolyfit(tShifted, rawData, 10);
+   hold on
+   plot(tShifted, rawData, "ro")
+   plot(tShifted, tenOrderS)
+   title("Raw Data vs 10th order polynomial")
+   xlabel("Years")
+   ylabel("CO_2, ppm")
+  hold off 
+  
+ %% Part D 
+  estimatedDeriv4 = (4*coeff4(1)*t.^3) + (3*coeff4(2)*t.^2) + ...
+                   (2*coeff4(3)*t) + coeff4(4);
+  estimatedDeriv4s = (4*coeff4s(1)*tShifted.^3) + ...
+                   (3*coeff4s(2)*tShifted.^2) + ...
+                   (2*coeff4s(3)*tShifted) + coeff4s(4);
+  hold on
+  plot(t, numericalDeriv)
+  plot(t, estimatedDeriv4)
+  plot(t, estimatedDeriv4s)
+  hold off
+  
+%% Part E - PolyPlusSinefit
+  fancyFit = MyPolyPlusSinefit(tShifted, rawData, 4, 1);
+  
+%% Discuss
+ % You could use R^2 to determine the maximum polynomial that would work
+ % as a fit for the data. As well, you could use the condition number to 
+ % determine whether or not the polynomial order is too high to give an
+ % accurate fit for the data.
+ 
+ % The shape of the centered calculated derivative is more rounded in line
+ % with the data
+ 
+ % The shape of the two fits differ because the shifted fit uses smaller
+ % spaces between data points, which allows for a more accurate graident 
+ % shape if the spaces between the data points are smaller
+Warning: Rank deficient, rank = 3, tol =  3.102113e-02. 
+Warning: Rank deficient, rank = 3, tol =  6.165328e+01. 
+PolyOrder	 Centered	 R^2	 Condition #
+3	 	no	 	1	 1.773e+16
+4	 	no	 	1	 4.887e+21
+3	 	yes	 	1	 1.301e+04
+4	 	yes	 	1	 4.075e+05
+
+Third Order non-Shifted coefficient: 0.0000 -0.0225 21.8195 0.0000
+Fourth Order non-Shifted coefficient: 0.0000 -0.0000 0.0105 0.0000 0.0000
+Third Order Shifted coefficient: -0.0000 0.0122 1.5127 346.9099
+Fourth Order Shifted coefficient: : 0.0000 -0.0000 0.0070 1.5127 347.3299
+Predicted CO2 level: 407.9843 ppm
+Warning: Rank deficient, rank = 9, tol =  2.963017e+02. 
+Warning: Rank deficient, rank = 3, tol =  3.102113e-02. 
+Warning: Rank deficient, rank = 3, tol =  6.165328e+01. 
+PolyOrder	 Centered	 R^2	 Condition #
+3	 	no	 	1	 1.773e+16
+4	 	no	 	1	 4.887e+21
+3	 	yes	 	1	 1.301e+04
+4	 	yes	 	1	 4.075e+05
+
+Third Order non-Shifted coefficient: 0.0000 -0.0225 21.8195 0.0000
+Fourth Order non-Shifted coefficient: 0.0000 -0.0000 0.0105 0.0000 0.0000
+Third Order Shifted coefficient: -0.0000 0.0122 1.5127 346.9099
+Fourth Order Shifted coefficient: : 0.0000 -0.0000 0.0070 1.5127 347.3299
+Predicted CO2 level: 407.9843 ppm
+Warning: Rank deficient, rank = 9, tol =  2.963017e+02. 
+</pre><img vspace="5" hspace="5" src="HW9_published_01.png" alt=""> <img vspace="5" hspace="5" src="HW9_published_02.png" alt=""> <h2 id="5">Problem 4</h2><pre class="codeinput">type(<span class="string">"ViscosityCurve.m"</span>)
+ViscosityCurve
+</pre><pre class="codeoutput">
+function [alpha,beta]=ViscosityCurve
+ % This function fits a power law to the data
+ 
+% Inputs Viscosity Data
+ viscosityData = [1.35, 0.085, 0.012, 0.012];
+ tempData = [26.67, 93.33, 148.89, 315.56];
+ 
+% Convert Viscosity Data
+ logVis = log10(viscosityData);
+ logTemp = log10(tempData);
+ 
+% Does Polyfit and plots it
+ subplot(2,1,1)
+ [fit, coeff, cond, rSq] = MyPolyfit(logTemp, logVis, 1, true);
+ title("Fitted Viscosity and Temperature")
+ xlabel("Temperature")
+ ylabel("Viscosity")
+
+% Calculates alpha and beta
+ alpha = 10^coeff(2);
+ beta = coeff(1);
+ 
+% Does the power fit
+ subplot(2,1,2)
+ loglog(tempData,viscosityData);
+ hold on
+ plot(tempData, viscosityData, 'ro')
+ title("Loglog of Temperature and Viscosity")
+ xlabel("Temperature")
+ ylabel("Viscosity")
+ hold off
+ 
+% Predict the viscosity of the new temperature vector
+  newTemp = linspace(10, 400, 51);
+  predictedV = alpha * newTemp.^beta;
+  
+ 
+
+ans =
+
+  906.3073
+
+</pre><img vspace="5" hspace="5" src="HW9_published_03.png" alt=""> <h2 id="6">Problem 5</h2><pre class="codeinput">type(<span class="string">"ViralLoad.m"</span>)
+ViralLoad
+</pre><pre class="codeoutput">
+function [alpha,beta]=ViralLoad
+ % This function fits an exponential model to the data
+ 
+%% Code
+ % Sets up data vectors
+  timeData = [0, 2, 4, 6, 8, 10];
+  viralLoad = [33550, 12170, 975, 150, 88, 55];
+  
+ % Converts data
+  logLoad = log(viralLoad);
+  
+ % Plots polyfit
+  subplot(2,1,1)
+  [lineFit, coeff, cond, rSq] = MyPolyfit(timeData, logLoad, 1, true);
+  title("PolyFit of Viral Load and Treatment Duration")
+  xlabel("Treatment Duration")
+  ylabel("Viral Load")
+  
+ % Calculate alpha and beta
+  alpha = exp(coeff(2));
+  beta = coeff(1);
+  
+% Plots exponential model
+ subplot(2,1,2)
+ semilogy(timeData, viralLoad)
+ hold on
+ plot(timeData, viralLoad, 'ro')
+ title("Exponential fit for Viral Load and Treatment Duration")
+ xlabel("Treatment Duration")
+ ylabel("Viral Load")
+ hold off
+ 
+% Predicts for weeks 0-20
+ newTime = [0:20];
+ predictedLoad = alpha * exp(beta*newTime);
+
+%% Discuss
+ % We used a loglog plot for Viscosity curve because the loglog plot
+ % pulls the exponent alpha down to be converted into a linear fit for 
+ % plotting, in line with the equation for Viscosity curve, whereas we 
+ % used a semilogy plot for Viral Load because a semilogy plot pulls the
+ % x and alpha exponent down in order to plot it on a linear plot
+
+ans =
+
+   2.6407e+04
+
+</pre><img vspace="5" hspace="5" src="HW9_published_04.png" alt=""> <h2 id="7">Problem 6</h2><pre class="codeinput">type(<span class="string">"MyPolyPlusSinefit.m"</span>)
+</pre><pre class="codeoutput">
+function [yFit,coeff,Rsq]=MyPolyPlusSinefit(x,y,polyOrder,isPlotted)
+
+% Check if isPlotted was passed into the function
+    passedValues = nargin;
+     if (passedValues == 3)
+       isPlotted = false;
+     end
+     
+% check if the x and y vectors are the same length
+   if ((length(x) ~= length(y)) || length(x) &lt;= polyOrder+2) 
+     yFit = NaN;
+     coeff = NaN;
+     condNum = NaN;
+     rSq = NaN;
+   end
+   
+% converts both x and y into column vectors
+   x = x(:);
+   y = y(:);
+   
+% Set up the A vector
+   A = zeros(length(x), polyOrder+2);
+   
+  for a = 0:polyOrder
+     A(:, a+1) = x.^(polyOrder - a);
+  end 
+ 
+  A(:, polyOrder+2) = sin(2*pi*x);
+  A(:, polyOrder+3) = cos(2*pi*x);
+ 
+% Calculate coefficient
+ coeff = A\y;
+ 
+ % Calculate yFit
+   for b = 1:(polyOrder + 1)
+      newY(b, :) = coeff(b)*(x.^(polyOrder + 1 - b));
+   end
+   
+  newY(polyOrder+2, :) = coeff(polyOrder+2) * sin(2*pi*x);
+  newY(polyOrder+3, :) = coeff(polyOrder+3) * cos(2*pi*x);
+  
+  if (polyOrder &gt; 0)
+     yFit = sum(newY);
+   else
+     yFit = newY;
+  end
+   
+ % Calculate R squared
+  % Calculate the total sum of squares
+    yAvg = sum(y) / length(y);
+    SStot = sum((y-yAvg).^2);
+  % Calculate SSres
+    for n = 1:length(y)
+       SSresVec(n) = y(n) - yFit(n);
+    end
+    SSres = sum(SSresVec);
+  % Calculate r^2
+    rSq = 1 - (SSres / SStot);
+    
+ % Get the condition number
+  condNum = cond(A);
+    
+ % Plot the data if isPlotted is true
+  if (isPlotted == true)
+   hold on
+     plot(x, yFit, 'b');
+     plot(x, y, 'ro');
+     title(sprintf('Poly Order %0.1f, R^2 = %0.4f', polyOrder, rSq))
+     xlabel("Independant Variable")
+     ylabel("Dependant Variable")
+   hold off
+  end
+ 
+  
+ return
+ 
+
+ 
+</pre><p class="footer"><br><a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2018b</a><br></p></div><!--
+##### SOURCE BEGIN #####
+% Pippa Hodgkins
+% ES2 HW9
+% 10-Apr-2019
+
+
+%% Problem 1
+type("MyPolyfit.m")
+%% Problem 2
+type("TestPolyFit.m")
+TestPolyFit
+%% Problem 3
+type("Co2Fits.m")
+Co2Fits
+Co2Fits
+%% Problem 4
+type("ViscosityCurve.m")
+ViscosityCurve
+%% Problem 5
+type("ViralLoad.m")
+ViralLoad
+%% Problem 6
+type("MyPolyPlusSinefit.m")
+
+##### SOURCE END #####
+--></body></html>

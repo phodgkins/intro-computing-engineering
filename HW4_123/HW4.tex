@@ -1,0 +1,143 @@
+\documentclass[10pt]{article}
+%\pagestyle{empty}
+\usepackage[left = 0.9in, right = 0.9in, top = 0.9in, bottom = 0.9in]{geometry}
+\usepackage{amsmath,amssymb,comment, enumerate,hyperref,xcolor,bm,graphicx}
+\def\A{\mathbf{A}}
+\def\B{\mathbf{B}}
+\def\C{\mathbf{C}}
+\def\P{\mathbf{P}}
+\def\D{\mathbf{D}}
+\def\T{T}
+\def\V{\mathbf{V}}
+\def\U{\mathbf{U}}
+\def\X{\mathbf{X}}
+\def\Z{\mathbf{Z}}
+\def\b{\mathbf{b}}
+\def\c{\mathbf{c}}
+\def\e{\mathbf{e}}
+\def\x{\mathbf{x}}
+\def\z{\mathbf{z}}
+\def\v{\mathbf{v}}
+\def\y{\mathbf{y}}
+\def\real{\mathcal{R}}
+\begin{document}
+
+\noindent
+{\large {\bf Math 123 }   \hspace{4em}  {\bf Problem Set 4} \hspace{4em}    {\bf Due: Monday  11/8 at 11:59 p.m.\,EST}       \hspace{7.5em}              \bigskip 
+
+\noindent
+\textbf{Instruction}: Read the homework policy. For problems 2, 3 and 4, include copies of your code  with your final homework submission. You should submit a PDF copy of the homework and any associated codes on Canvas. Your PDF must be a single file, not multiple images.
+
+\bigskip\noindent
+{\bf 1.} Consider $N$ data points $\x_1,\x_2,...,\x_N$ lying in $\mathcal{R}^{d}$. We apply the nonlinear transform $\phi: \real^{d}\rightarrow \real^{M}$ and obtain data points in feature
+space $\phi(\x_1),\phi(\x_2),...,\phi(\x_N)$. Define the kernel matrix $\bm{K} \in \real^{N \times N}$ as $\bm{K}_{i,j} =\kappa_{i,j} = \phi(\x_i)^T\phi(\x_j)$. 
+\begin{enumerate}[(a)]
+\item Prove that $\bm{K}$ is a symmetric and positive semidefinite matrix. 
+\item The projected dataset may not be centered. Let's center each projected data point as $\hat{\phi}(\x_i) = \phi(\x_i)-\frac{1}{N}\sum_{k=1}^{N}\phi(\x_k)$. 
+Define a new kernel matrix $\bm{\hat{K}} \in \real^{N \times N}$ as $\bm{\hat{K}}_{i,j} = \hat{\kappa}_{i,j} = \hat{\phi}(\x_i)^T\hat{\phi}(\x_j)$. Prove that
+$\hat{\bm{K}} = \bm{K}-\bm{1}\bm{K}-\bm{K}\bm{1}+\bm{1}\bm{K}\bm{1}$ 
+where
+$
+\bm{1} = 
+\frac{1}{N}
+\begin{pmatrix}
+1 & 1 & \hdots & 1\\
+1 & 1 & \hdots & 1\\
+\vdots & \vdots &  & \vdots\\
+1 & 1 & \hdots & 1\\
+\end{pmatrix}
+$.
+\item Discuss briefly the implication of the result in (b) in carrying out kernel PCA of the data. 
+\end{enumerate}
+
+\bigskip\noindent
+{\bf 2.} In this problem, we use random projections to solve the compressive sensing problem. Load the vector $\x \in \real^{1000}$ and the basis $\U \in \real^{1000\times 1000}$
+available in the HW4 folder. The columns of $\U$ are an orthonormal basis for $\real^{1000}$.
+\begin{enumerate}[(a)]
+\item Plot a representation (coordinate) of the vector $\e_1 = \begin{bmatrix}1\\0\\\vdots \\0\end{bmatrix}$ with respect to the basis $\U$. Is $\e_1$ sparse in
+the standard basis? Is $\e_1$ sparse with respect to the basis $\U$? [\noindent[\textbf{Remark}: The plot should be a one-dimensional plot of the coordinates]. 
+\item Plot the representation (coordinate) of the vector $\x$ with respect to the basis $\U$. Denote your result by $\c$. What can you say about $\c$?
+\item As you see in (b), $\x\in \real^{1000}$ is 3-sparse (3 non-zero entries) with respect to the basis $\U$. In particular, in the representation $\x = \sum_{i=1}^{n} c_i \U_i$ where $\U_i$ is
+the i-th column of $\U$, all but three entries of the coefficient vector $\c$ are nonzero. To find the sparse coefficient vector $\c$, we use the idea of compressive sensing and consider
+the following minimization program
+\[
+\underset{\c}{\min}\quad ||\c||_{0}\,\, \text{ such that }\,\, \A\c=\b,
+\]
+where $\A \in \real^{m \times n} $ is a random projection matrix. Set $m = 60$ and $n = 1000$. Construct a random projection matrix as follows: $\A = \frac{1}{\sqrt{m}} \mathbf{Z}$
+where $\Z$ is a random Gaussian matrix (e.g. \verb|randn| in MATLAB or Python). Generate $\b$ by applying $\A$ on $\c$ i.e. $\b = \A\c$.  
+
+\item In this part, our goal is to see if we can recover $\c$ given the inputs $\A$ and $\b$ obtained from (c). To solve this, we utilize a compressive sensing algorithm, the \emph{Iterative Thresholding} algorithm, proposed in \footnote{Blumensath, Thomas, and Mike E. Davies. "Iterative thresholding for sparse approximations." Journal of Fourier analysis and Applications 14.5-6 (2008): 629-654.}.
+Use the MATLAB code \verb|IH.mat| to find an approximate $\hat{\c}$. Plot $\hat{\c}$ and $\c$ on the same figure. What can you conclude? Discuss in brief terms. \\
+\noindent [\textbf{Remark}: If you want to do this in different language other than Python and have issues translating the MATLAB code, feel free to reach out the instructor or TA]. 
+
+\item Using the estimated sparse coefficient $\hat{\c}$ in (d), reconstruct the signal using the basis $\U$. Let $\hat{\x}$ be the reconstructed signal. Plot $\hat{\x}$ and $\x$ on the same figure. What can you conclude? Discuss in brief terms.
+
+\item Briefly discuss the implication of the steps (a)-(e). In particular, comment on the number of measurements required to reconstruct the vector $\x$ that is 3-sparse in the basis $\U$. 
+
+
+\end{enumerate}
+\bigskip\noindent
+{\bf 3.} In this problem, we implement the K-means algorithm and test it on two dimensional datasets.
+
+\begin{enumerate}[(a)]
+\item Implement the K-means algorithm. Your code should take as input a data and number of clusters and should output labels for each data point. 
+\item Load the data \verb|gaussians.mat(gaussians.csv)| available in the HW4 folder. 
+\begin{enumerate}[i.]
+\item Run K-means with K = 2 cluster and 10 replicates. Plot your optimal clustering result i.e. show a scatter plot of the points in different colors corresponding to their K-means label. 
+\item Plot the error of the K-means optimization objective as a function of the number of iterations. Is there convergence?
+\item Is the clustering what you expect?
+\end{enumerate}
+\item Load the data \verb|ellipses.mat(ellipses.csv)| available in the HW4 folder. 
+\begin{enumerate}[i.]
+\item Run K-means with K = 2 clusters and 10 replicates. Plot your optimal clustering result i.e. show a scatter plot of the points in different colors corresponding to their K-means label. 
+\item Plot the error of the K-means optimization objective as a function of the number of iterations. Is there convergence?
+\item Is the clustering what you expect?
+\end{enumerate}
+\end{enumerate}
+
+\noindent[\textbf{Remark}: Replicates here is the number of times the core K-means algorithm is run each time from a different initialization of the centroids. For (a), it is sufficient
+to write an algorithm for 2 clusters i.e. $K=2$. The error of the K-means objective is defined as follows
+\[
+E = \sum_{\x_i \in C_1} (\x_i-\mu_1)^2 +  \sum_{\x_i \in C_1} (\x_i-\mu_2)^2,
+\]
+where $C_1$ and $C_2$ are the two clusters and $\mu_1$ and $\mu_2$ are their respective centers. In brief terms, the error is the sum of two terms, (a) The first term is
+the sum of squared distances of the points in clusters 1 from the first center, and (b) The second term is the sum of squared distances of the points in clusters 2 from the second center]. 
+
+
+
+
+\bigskip \noindent
+{\bf 4.} In this problem, we apply clustering to the latent features obtained from PCA. The dataset we consider is the MNIST dataset which is a database of handwritten digits.
+
+\begin{enumerate}[(a)]
+\item Load the data \verb|mnist_067| available in the HW3 folder. The included data is a subset of the MNIST data consisting of the digits $0,6$ and $7$. Project the data points onto the first two principal components of the data. Run K-means with K = 3 clusters and 100 replicates on the latent representations. Plot your optimal clustering result  i.e. show a scatter plot of the
+data points in different colors corresponding to their K-means label.
+
+\item Recall the results of problem 7 in HW3. Given those results, what could you conclude about your result in (a) ?
+
+\noindent [\textbf{Remark}: For this problem, you can use an inbuilt PCA function and K-means function from a solver of your choice.]
+
+\end{enumerate}
+
+\bigskip \noindent
+{\bf 5.} [\textbf{Bonus}: 5 pts] Consider a square of side length $2$ centered at $(0,0)$. We divide the square into four equal squares and inscribe a circle in each sub-square. 
+An illustration is shown below. 
+\begin{figure}[h!]
+\centering
+\includegraphics{spheres_in_cube}
+\end{figure}
+
+\begin{enumerate}[(a)]
+\item What is the radius of the center blue circle? What is the ratio of the area of the blue circle to the area of the full square? 
+
+\item We now extend the setup to high dimensions. In $d=3$ dimensions, consider a cube of side length $2$. We divide the cube into eight equal cubes and inscribe
+a sphere in each sub-cube. What is the ratio of the volume of the center sphere to the volume of the full cube? 
+
+\item At what dimensions $d$ will the volume of the center hypersphere be larger than the volume of the the hypercube? Does this result surprise you? 
+
+\end{enumerate}
+
+\bigskip \noindent
+{\bf 6.} [\textbf{Bonus}: 5 pts] Randomly generate 100 points on the surface of a sphere in 3-dimensions
+and in 100-dimensions. Create a histogram of all distances between the pairs of points in both cases.
+\end{document}

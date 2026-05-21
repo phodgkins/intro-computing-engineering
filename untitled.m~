@@ -1,0 +1,4 @@
+% Pippa H. ES2Lab2
+
+[y,fs] = audioread('EntertainerStart.wav')
+plot(

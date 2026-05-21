@@ -1,0 +1,153 @@
+\documentclass[10pt]{article}
+%\pagestyle{empty}
+\usepackage[left = 0.9in, right = 0.9in, top = 0.9in, bottom = 0.9in]{geometry}
+\usepackage{amsmath,amssymb,comment, enumerate,hyperref,xcolor,bm,graphicx}
+\def\A{\mathbf{A}}
+\def\B{\mathbf{B}}
+\def\C{\mathbf{C}}
+\def\P{\mathbf{P}}
+\def\D{\mathbf{D}}
+\def\T{T}
+\def\V{\mathbf{V}}
+\def\U{\mathbf{U}}
+\def\X{\mathbf{X}}
+\def\Z{\mathbf{Z}}
+\def\c{\mathbf{c}}
+\def\e{\mathbf{e}}
+\def\x{\mathbf{x}}
+\def\z{\mathbf{z}}
+\def\v{\mathbf{v}}
+\def\y{\mathbf{y}}
+\def\u{\mathbf{u}}
+\def\v{\mathbf{v}}
+\begin{document}
+
+\noindent
+{\large {\bf Math 123 }   \hspace{4em}  {\bf Problem Set 3} \hspace{4em}    {\bf Due: Monday  10/18 at 11:59 p.m. EST}       \hspace{7.5em}              \bigskip 
+
+\noindent
+\textbf{Instruction}: Read the homework policy. For problems 7 and 8, include printed copies of your code  with your final homework submission.  You only have to complete 4 problems out of the first five problems. Problems 7 and 8 are required. You should submit a PDF copy of the homework and any associated codes on Canvas. Your PDF must be a single file, not multiple images.
+
+\bigskip\noindent
+{\bf 1.} Given $n$ data points $\x_1,\x_2,...,\x_n$ lying in $\mathcal{R}^{d}$, the covariance matrix is defined as follows:
+\[
+\mathbf{\Sigma} = \frac{1}{n}\sum_{i=1}^{n} \x_i\x_i^{T}
+\]
+\begin{enumerate}[(a)]
+\item Argue that $\mathbf{\Sigma}=\frac{1}{n} \X^T\X$ where $\X$ is the $n$ by $d$ data matrix defined as
+\[
+\X = 
+\begin{pmatrix}
+\hdots & \x_1^T & \hdots\\
+\hdots & \x_2^T & \hdots\\
+ & \vdots & \\
+\hdots & \x_n^T & \hdots
+\end{pmatrix}
+\]
+\item Prove that the covariance matrix is positive semi-definite. [\textbf{Remark}: A matrix $\A\in \mathcal{R}^{n\times n}$ is positive semi-definite if $\y^T\A\y\ge 0$ for all $\y \in \mathcal{R}^{n}$.] 
+\item Prove that all eigenvalues of the covariance matrix are non-negative. [\textbf{Hint}: Consider the quadratic form.]  
+\item The covariance matrix is not necessarily positive definite. Let $d = 4$. Describe or give an example of data for which the covariance matrix is positive semi-definite but not positive definite.  
+\item Let $d =4$. Describe or give an example of data for which the covariance matrix is positive definite.
+\end{enumerate}
+
+\noindent [\textbf{Remark}: For parts (d) and (e), data point must be not trivial e.g. $(0,0,0,0)$].
+
+
+\bigskip\noindent
+{\bf 2}. Consider $n$ data points $\y_1,\y_2,...,\y_n$ lying in $\mathcal{R}^{d}$. The mean of the data points is defined as $\mu = \frac{1}{n}\sum_{i=1}^{n}\y_i$.
+Let the points $\{\x_1 = \y_1-\mu,\x_2=\y_2-\mu,...,\x_n = \y_n-\mu\}$ denote the centered points i.e. the points have zero mean (centered at origin). 
+Let $\v$ be a unit vector in $\mathcal{R}^{d}$ and let $\hat{\x}_{1},\hat{\x}_{2},...,\hat{\x}_n$ denote respectively the projection of the centered points  onto the vector $\v$.
+The representation of the projections with respect to the coordinate $\v$ is $c_1 = (\x_1)^T\v, c_2 = (\x_2)^T\v,...,c_n=(\x_n)^T\v$. 
+\begin{enumerate}[(a)]
+\item Show that the variance of $\{c_1,c_2,...,c_n\}$ is given by
+\[
+V = \frac{1}{n}\sum_{i=1}^{n} \left( \v^T\x_i\right)^2
+\]
+\item Show that the variance  of $\{\y_1^T\v,\y_2^T\v,...,\y_n^T\v\}$ is given by
+\[
+V = \frac{1}{n}\sum_{i=1}^{n} \left( \v^T\x_i\right)^2
+\]
+\item What is the implication of the results in (a) and (b) to finding the first principal component of the data? Briefly interpret your result. 
+\end{enumerate}
+
+\bigskip\noindent
+{\bf 3.} Consider $n$ data points $\x_1,\x_2,...,\x_n$ lying in $\mathcal{R}^{d}$. Let $\v_1, \v_2$ and $\v_3$ denote the first three principal components of the data. 
+\begin{enumerate}[(a)]
+\item Let $\hat{\x}_{i}$ denote the projection of a data point $\x_i$ onto the subspace spanned by the first three principal components. What is the coordinate of $\hat{\x}_{i}$ with respect to the basis $\{\v_1,\v_2,\v_3\}$?
+\item Assume $d\gg3$. What is the low dimensional embedding of the data points?
+\item Let $\y$ be a point in $\mathcal{R}^{d}$ and let $\hat{\y}$ be the projection of $\y$  onto the subspace spanned by the first three principal components. Prove that $\hat{\y} = \V\V^T\y$
+where
+\[
+\V = \begin{bmatrix}
+\vdots & \vdots & \vdots \\
+\v_1 & \v_2 & \v_3 \\
+\vdots & \vdots & \vdots \\
+\end{bmatrix}
+\]
+\end{enumerate}
+
+\bigskip\noindent
+{\bf 4.} Let $\A$ be an $n \times n$ symmetric matrix. 
+\begin{enumerate}[(a)]
+\item Prove that $\lambda_{\min}(\A) \le \underset{1\le i\le n}{\min}\, \A_{i,i}$ i.e. the minimum eigenvalue of $\A$ is upper bounded by the the minimum value in the diagonal. 
+\item Prove that $\lambda_{\max}(\A) \ge \underset{1\le i\le n}{\max}\, \A_{i,i}$ i.e. the maximum eigenvalue of $\A$ is lower bounded by the the maximum value in the diagonal.  
+\end{enumerate}
+
+\noindent [\textbf{Hint}: Use Rayleigh quotient.] 
+
+
+\bigskip\noindent
+{\bf 5.} Let $\A$ be an $n\times n$ symmetric matrix with eigenvalues $\lambda_1, \lambda_2,...,\lambda_n$ and corresponding eigenvectors $\v_1,\v_2,...,\v_n$ respectively. We order the eigenvalues such that $\lambda_1\ge \lambda_2\ge \hdots\ge \lambda_n$. 
+Prove that 
+\[
+ \underset{\u\in \mathcal{R}^{n}, \u^T\v_{1}=0} {\min}\quad \u^T\A\u \le \lambda_{2}. 
+\]
+Prove that the equality is attained when $\u=\v_2$. 
+
+
+\bigskip\noindent
+{\bf 6.}[\textbf{Bonus}: 5 pts] Let $\A$ be a $2n\times 2n$ symmetric matrix of the following form
+\[
+\A = 
+\begin{bmatrix}
+\A_1 & \A_3\\
+\A_3 & \A_2
+\end{bmatrix}
+\]
+where the blocks $\A_1,\A_2$ and $\A_3$ are each $n \times n$ matrices and $\A_1$ and $\A_2$ are symmetric matrices. 
+Prove that $\lambda_{\min}(\A) \le \min \left( \lambda_{\min}(\A_1),  \lambda_{\min}(\A_2)\right)$. [\textbf{Hint}:  Use Rayleigh quotient.] 
+
+\bigskip \noindent
+{\bf 7.} In this problem, we implement the principal component analysis algorithm and test it on 2-dimensional datasets.
+\begin{enumerate}[(a)]
+\item Given $n$ points in $\mathcal{R}^{2}$, implement an algorithm that takes the data points as input and returns the principal components. \\*
+\textbf{Remark}: No credit will be given to using an inbuilt PCA function. However, you can use any inbuilt function to compute eigenvalues and eigenvectors.
+For example, in MATLAB, you can use the \textit{eig} command.
+\item Load the data \verb|gaussian_noisy| available in the HW3 folder.  Compute and display the first 2 principal components of the data.  What is the percentage of variance for
+the first principal component? What is the percentage of variance for the second principal component?  Summarize and explain your observations.   
+\item Load the data \verb|uniform_noisy| available in the HW3 folder.  Compute and display the first 2 principal components of the data. Compute the percentage of variance for
+the each of the first two principal components. Summarize and explain your observations.    
+\end{enumerate}
+
+\bigskip \noindent
+{\bf 8.} In this problem, we consider the latent features obtained by the principal component analysis and explore the relationship between the number of
+principal components and average reconstruction error.  The dataset we consider is the MNIST dataset which is a database of handwritten digits.
+
+\begin{enumerate}[(a)]
+\item Load the data \verb|mnist_067| available in the HW3 folder. The included data is a subset of the MNIST data consisting of the digits $0,6$ and $7$. There are $21072$ digits and each digit is an image of size $28 \times 28$. With that, the data matrix is a matrix of size $21072\times 784$. Note that each image is mapped into a $784$ dimensional vector with each entry informing the gray pixel intensity. 
+Project the data points onto the first two principal components of the data. Show the representation of each data point in the coordinate of the principal components i.e. plot the
+latent representation of the data in $\mathcal{R}^{2}$. Use different colors to label the latent features according to the label of the digit. Is this a good low dimensional representation? Interpret your results. 
+
+\item We now consider the digit $7$ from the provided dataset. Define the average reconstruction error as follows
+\[
+E = \frac{1}{n} \sum_{i=1}^{n} ||\x_i-\hat{\x}_i||^2
+\]
+where $n$ is the number of digits of label $7$, $\x_i$ is the input representation of the digit and $\hat{\x}_i$ is the reconstructed digit using
+$K$ principal components of the data. Plot the average reconstruction error as a function of the number of principal components. Let the array of the number of principal components
+be $\{1,10,20,...,300\}$. Briefly discuss your results. 
+
+\end{enumerate}
+
+\noindent [\textbf{Remark}: For this problem, you can use an inbuilt PCA function from a solver of your choice.]
+
+\end{document}

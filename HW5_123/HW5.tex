@@ -1,0 +1,125 @@
+\documentclass[10pt]{article}
+%\pagestyle{empty}
+\usepackage[left = 0.9in, right = 0.9in, top = 0.9in, bottom = 0.9in]{geometry}
+\usepackage{amsmath,amssymb,comment, enumerate,hyperref,xcolor,bm,graphicx}
+\def\A{\mathbf{A}}
+\def\B{\mathbf{B}}
+\def\C{\mathbf{C}}
+\def\P{\mathbf{P}}
+\def\D{\mathbf{D}}
+\def\T{T}
+\def\V{\mathbf{V}}
+\def\U{\mathbf{U}}
+\def\X{\mathbf{X}}
+\def\Z{\mathbf{Z}}
+\def\b{\mathbf{b}}
+\def\c{\mathbf{c}}
+\def\e{\mathbf{e}}
+\def\x{\mathbf{x}}
+\def\z{\mathbf{z}}
+\def\v{\mathbf{v}}
+\def\y{\mathbf{y}}
+\def\real{\mathcal{R}}
+\begin{document}
+
+\noindent
+{\large {\bf Math 123 }   \hspace{4em}  {\bf Problem Set 5} \hspace{4em}    {\bf Due: Monday  11/22 at 11:59 p.m.\,EST}       \hspace{7.5em}              \bigskip 
+
+\noindent
+\textbf{Instruction}: Read the homework policy. For problem 2,  include copies of your code  with your final homework submission. You should submit a PDF copy of the homework and any associated codes on Canvas. Your PDF must be a single file, not multiple images.
+
+
+
+\bigskip\noindent
+{\bf 1.}  Consider a graph with $n$ vertices made of of three disjoint sub-graphs $G_1 = (V_1,E_1)$, $G_2 = (V_2,E_2)$ and $G_3 = (V_3,E_3)$ with $|V_1|= n_1$, $|V_2|=n_2$ and $|V_3|=n_3$.
+Note that $n= n_1+n_2+n_3$. Find the form of the eigenvectors corresponding to the zero eigenvalue of the Laplacian of the graph. 
+
+
+
+\bigskip\noindent
+{\bf 2.}  
+We consider the clustering of the two-moon data. The following problems should be implemented in a programming language of your choice.
+\begin{enumerate}[(a)]
+\item  Load the data \verb|Moon.mat| and \verb|Moon_Label.mat| on Canvas (CSV files are also available). Using the Gaussian Kernel 
+$ \mathbf{W} = \exp^{-\frac{||\x_i-\x_j||_{2}^{2}}{2\sigma^2}}$, construct the Laplacian. Note that $\x_i$ refers to the i-th data point. 
+
+\item Describe the connectivity of the graph in the limiting cases (a) as $\sigma \rightarrow \infty$ and (b) as $\sigma \rightarrow 0$. 
+
+\item Run K-means clustering on the spectral embedding of the data. Use the spectral embedding to be the the 2-nd and 3-rd eigenvectors of the Laplacian corresponding to the two nonzero smallest eigenvalues. Experiment with different values of $\sigma$. For your optimal result, plot the data and indicate the labels using colors (e.g. points assigned to cluster 1 will be labeled red and points assigned to cluster 2 will be labeled blue).
+
+\item For your optimal result, plot the spectral embedding of the data.
+
+\item What does your result in (c) inform you?
+
+\item \textbf{Extra Credit: 5 points}\\*
+ Load the data \verb|concentric_circles.mat| and \verb|concentric_circles_label.mat| on Canvas (CSV files are also available). Answer questions (a)-(e) based on this dataset. 
+\end{enumerate}
+
+
+\bigskip\noindent
+{\bf 3.} Consider a set of $n$ distinct data points in $\mathcal{R}^{2}$ $\{(x_1,y_1),(x_2,y_2),(x_3,y_3),...,(x_n,y_n)\}$ with $n\gg 3$. We want to fit the
+data using quadratic regression in the least squares sense. The corresponding minimization problem is defined below. 
+\begin{equation*}
+\underset{c_0,c_1,c_2}{\min} \,\, \sum_{i=1}^{n}\left(y_i -[c_0+ c_1x_i+c_2x_i^2]\right)^2
+\end{equation*}
+\begin{enumerate}[(a)]
+\item Prove that the above minimization problem is equivalent to the following optimization program
+\[
+\underset{\c}{\min}\,\, ||\y - \A\c||_{2}^{2},
+\] 
+where $\c = \begin{bmatrix} c_0\\c_1\\c_2 \end{bmatrix}, 
+\A = 
+\begin{bmatrix}
+1 & x_1 & x_1^2\\
+1 & x_2 & x_2^2\\
+\vdots & \vdots & \vdots \\
+1  & x_n & x_n^2
+\end{bmatrix}$ and $ \y = \begin{bmatrix} y_1\\y_2\\\vdots \\y_n\end{bmatrix}$.
+\item Prove that the least squares quadratic regression solution satisfies the equation $\A^T\A\x = \A^T\y$. 
+\item Given the equation in (b), a solution for the least squares quadratic regression is $\x^{*} = (\A^T\A)^{-1}\A^T\y$. What is the necessary and sufficient condition 
+for $\A^{T}\A$ to be invertible?
+\item Prove that $\A$ has full column rank. \\*
+\noindent [\textbf{Remark}: The $n$ data points are distinct. ]\\*
+\noindent [\textbf{Hint}: Show that $\A\c = \bm{0}$ has a trivial solution. You can use the fundamental theorem of algebra.]
+\item Find the solution to the equation in (b) using the singular value decomposition of $\A$.
+
+\end{enumerate}
+
+
+
+\bigskip\noindent
+{\bf 4.} Consider the graph shown below. 
+
+\begin{figure}[h!]
+\centering
+\includegraphics[scale=0.7]{test_graph}
+\end{figure}
+
+\begin{enumerate}[(a)]
+
+\item Find the adjacency matrix $\bm{A}$ of this graph.
+
+\item Find the degree matrix $\bm{D}$ of this graph. 
+
+\item Find the Laplacian matrix $\bm{L}$ associated with the graph.
+
+\item Given a vector $\x \in \mathcal{R}^{6}$, evaluate $\x^T\bm{L}\x$. [\textbf{Hint}: Use the quadratic form of the Laplacian]. 
+
+\item Using your result in (c) and (d), prove that $\bm{L}$ is a positive semidefinite matrix. 
+
+\item Find the number of connected components in the graph.
+
+\item Find the multiplicity of the zero eigenvalue of the Laplacian.
+ Using MATLAB or a programming language of your choice, find the second eigenvector of the Laplacian of the graph in problem 1. Using this eigenvector, cluster the graph i.e. find an optimal partition that minimizes cuts. Does your result make sense?
+
+\end{enumerate}
+
+\bigskip\noindent
+{\bf 5.} \textbf{Extra credit: 5 pts} Find the best least-squares polynomial approximation of degree $2$ for the function $f (x) =\cos(\frac{\pi x}{2})$ in the interval  $[-1,1]$ using the following inner product
+\[
+\langle f\,,g\rangle = \int_{-1}^{1} f(x)g(x)\,dx
+\]
+\noindent \textbf{Remark}: The goal is to approximate the function $f(x)$ using a quadratic polynomial of the form $a_0+a_1x+a_2x^2$. You can follow the same derivation we did in class by using the
+new inner product. 
+
+\end{document}

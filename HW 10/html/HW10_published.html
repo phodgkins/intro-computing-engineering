@@ -1,0 +1,403 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   <!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      --><title>HW10_published</title><meta name="generator" content="MATLAB 9.5"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2019-04-24"><meta name="DC.source" content="HW10_published.m"><style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; } 
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style></head><body><div class="content"><h2>Contents</h2><div><ul><li><a href="#2">KmeansCore</a></li><li><a href="#3">InitializeCenters</a></li><li><a href="#4">ComputeDistance</a></li><li><a href="#5">ReassignClusters</a></li><li><a href="#6">GetSummedDistances</a></li><li><a href="#7">UpdateClusterCenters</a></li><li><a href="#8">KmeansWrapper</a></li><li><a href="#9">Test3clus</a></li><li><a href="#10">TestMNIST</a></li></ul></div><pre class="codeinput"><span class="comment">% Pippa Hodgkins</span>
+<span class="comment">% ES2 HW10</span>
+<span class="comment">% 24-Apr-2019</span>
+</pre><h2 id="2">KmeansCore</h2><pre class="codeinput">type(<span class="string">"KmeansCore.m"</span>)
+</pre><pre class="codeoutput">
+function ClusInfo = KmeansCore(dMat,Par)
+% function ClusInfo = KmeansCore(dMat,Par)
+% main K-means (in extra credit, also K-medians!) clustering routine
+% Inputs:
+%   dMat:  data matrix, size nFeat x nSamp
+%   Par: parameter structure, with fields:
+%       Par.nClus:  number of clusters
+%       Par.maxIter:  max iterations to run algorithm
+%       Par.isMedian:  update method: mean or median
+%
+% Output:
+%   ClusInfo:  output structure, with fields: 
+%       ClusInfo.clusIds: vector of cluster assignments, length nSamp
+%       ClusInfo.centerVecs: matrix of cluster center vectors, 
+%           size nFeat x nClus
+%       ClusInfo.sumDist:  summed total distance to assigned clusters,
+%       length # iterations
+
+
+
+% pick some initial random points
+   centerVecs = InitializeCenters(dMat,Par.nClus);
+% initialize loop variables
+   [nMeas, nFeat] = size(dMat);
+   counter = 0;
+   isConverged = false;
+   dist = zeros(Par.nClus, nFeat);
+   ixClusIDs = zeros(Par.nClus, nFeat);
+   sumDist = [];
+% start while loop
+   while (isConverged ~= true)
+       
+	% make a copy of our current best guess at cluster centers...
+	centerVecsPrev = centerVecs;
+
+	% calculate distance to each cluster center
+    for n = 1:Par.nClus
+	  dist(n, :) = ComputeDistance(dMat, centerVecs(:, n));
+    end
+	% reassign each vector to the nearest center
+	  ixClusIDs = ReassignClusters(dist);
+	% get summed distances across all clusters
+	  sumDistScalar = GetSummedDistances(dist,ixClusIDs);
+      sumDist = [sumDist, sumDistScalar];
+	% update the cluster centers
+      centerVecs = UpdateClusterCenters(dMat,ixClusIDs,Par.nClus,false);
+
+	% check: are we done?
+      counter = counter + 1;
+	% call convergence check; pass in centerVecsPrev, other inputs
+      isConverged = CheckConvergence(centerVecs,centerVecsPrev,...
+                                     counter,Par.maxIter);
+	
+% end while loop
+   end
+% copy results to output structure
+
+ClusInfo.clusIds = ixClusIDs;
+ClusInfo.centerVecs = centerVecs;
+ClusInfo.sumDist = sumDist;
+
+end
+
+
+</pre><h2 id="3">InitializeCenters</h2><pre class="codeinput">type(<span class="string">"InitializeCenters.m"</span>)
+</pre><pre class="codeoutput">
+function centerVecs = InitializeCenters(dMat,nClus)
+%function centerVecs = InitializeCenters(dMat,nClus)
+% randomly picks nClus vectors out of dMat as starting guess for centerVecs
+% Inputs:
+%   dMat:  data matrix, size nFeat x nMeas
+%   nClus:  number of clusters to form
+% Outputs:  centerVecs, matrix of size nFeat x nClus
+
+% HINT: look at randperm command
+
+% Pulls out nFeat for indexing purposes
+[nFeat, nMeas] = size(dMat);
+
+% Pre-Allocates centerVecs
+centerVecs = zeros(nFeat, nClus);
+randomNum = randperm(nMeas, nClus);
+
+% Fills centerVecs
+    centerVecs = dMat(:, randomNum);
+
+end
+
+</pre><h2 id="4">ComputeDistance</h2><pre class="codeinput">type(<span class="string">"ComputeDistance.m"</span>)
+</pre><pre class="codeoutput">
+function dist = ComputeDistance(dMat, centerVec)
+% function dist = ComputeDistance(dMat, centerVec)
+% computes Euclidian distance from each data vector to the vector centerVec 
+% Inputs:  
+%   dMat is data matrix, size nFeat x nMeas 
+%   centerVec a vector, size nFeat x 1
+% Output:
+%   dist is 1 x nMeas vector of Euclidian distances
+
+[nFeat, nMeas] = size(dMat);
+diffEq = zeros(nFeat, nMeas);
+dist = zeros(1, nMeas);
+
+diffEq(1:end) = dMat(:, 1:end) - centerVec;
+
+dist(1:end) = sqrt(dot(diffEq, diffEq));
+
+end
+
+
+
+
+</pre><h2 id="5">ReassignClusters</h2><pre class="codeinput">type(<span class="string">"ReassignClusters.m"</span>)
+</pre><pre class="codeoutput">
+function ixClusIDs = ReassignClusters(dist)
+% function ixClusIDs = ReassignClusters(dist)
+% assigns each cluster to the center it is closest to
+% Input: 
+%  dist: matrix of distances to cluster centers, size nClus x nMeas
+% Output
+%  ixClusIDs: vector of assigned cluster indices, length nMeas
+%
+% NOTE: this can be a one-line function
+
+
+[~, ixClusIDs(1:(size(dist, 2)))] = min(dist(:, 1:size(dist, 2)));
+
+end
+
+
+
+</pre><h2 id="6">GetSummedDistances</h2><pre class="codeinput">type(<span class="string">"GetSummedDistances.m"</span>)
+</pre><pre class="codeoutput">
+function sumDist = GetSummedDistances(dist,clusIds)
+% function sumDist = GetSummedDistances(dist,clusIds)
+% Sums up the distance from every data vector to its assigned cluster
+% center.
+% Inputs: 
+%  dist is nClus x nMeas matrix of distances to cluster centers
+%  clusIds is the cluster number assigned to each example (length nMeas)
+% Output:
+%  sumDist is a scalar (1x1) holding summed distances from each measurement
+%  to its corresponding cluster center   
+
+nMeas = size(dist, 2);
+
+sumDist = 0;
+
+for n = 1:nMeas
+  distVec = dist(:, n);
+  distMin = distVec(clusIds(n));
+  sumDist = sumDist + distMin;
+end
+
+end
+</pre><h2 id="7">UpdateClusterCenters</h2><pre class="codeinput">type(<span class="string">"UpdateClusterCenters.m"</span>)
+</pre><pre class="codeoutput">
+function centerVecs = UpdateClusterCenters(dMat,ixClus,nClus,isMedian)
+% function centerVecs = UpdateClusterCenters(dMat,ixClus,nClus, isMedian)
+% compute new cluster centers, based on most recent cluster assignments
+% Inputs:
+%   dMat:  data matrix, size nFeat x nMeas
+%   ixClus:  vector of cluster # assigned to each example, length nMeas
+%   nClus:  total number of clusters in problem
+%   isMedian (optional logical variable, ignore for main solution)
+% Output:
+%   centerVecs: updated cluster center vectors, size nFeat x nClus
+
+nFeat = size(dMat,1);
+centerVecs = zeros(nFeat, nClus);
+
+for n = 1:nClus
+    dataVec = dMat(:, (ixClus == n));
+    centerVecs(:, n) = mean(dataVec, 2);
+end
+
+</pre><h2 id="8">KmeansWrapper</h2><pre class="codeinput">type(<span class="string">"KmeansWrapper.m"</span>)
+</pre><pre class="codeoutput">
+function [GoodClusInfo,BadClusInfo] = KmeansWrapper(dMat,Par,nRepeats)
+% function [GoodClusInfo,BadClusInfo] = KmeansWrapper(dMat,Par,nRepeats)
+% wrapper code to run KmeansCore repeatedly and find best and worst
+% results, as measured by the final summed distance for each run
+% Inputs:  
+%   dMat, Par: same as KmeansCore (see help there)
+%   nRepeats:  number of times to repeat kmeans 
+% Outputs:
+%   GoodClusInfo:  output of KmeansCore that has the minimum 
+%      summed distance between each vector and its assigned center
+%   BadClusInfo:  output of KmeansCore that has the maximum 
+%      summed distance between each vector and its assigned center
+
+% HINT:  remember 'min' and 'max' have multiple outputs
+
+% loop nRepeats times, call KmeansCore, store results in cell array,
+% and build up vector holding last value in sumDist vector each time
+for m = 1:nRepeats
+    Clus = KmeansCore(dMat, Par);
+    
+    output(m).clusIds = Clus.clusIds;
+    output(m).centerVecs = Clus.centerVecs;
+    output(m).sumDist = Clus.sumDist;
+    
+end
+
+bestK = 100000000;
+bestKIndex = 0;
+worstK = 0;
+worstKIndex = 0;
+% find best k-means output, copy result to output
+for m = 1:nRepeats
+    if (output(m).sumDist &lt;= bestK)
+        bestK = output(m).sumDist;
+        bestKIndex = m;
+    end
+ % find worst k-means output, copy result to output
+
+    if (output(m).sumDist &gt;= worstK)
+        worstK = output(m).sumDist;
+        worstKIndex = m;
+    end
+end
+
+GoodClusInfo = output(bestKIndex);
+BadClusInfo = output(worstKIndex);
+
+</pre><h2 id="9">Test3clus</h2><pre class="codeinput">type(<span class="string">"Test3clus.m"</span>)
+Test3clus
+</pre><pre class="codeoutput">
+% Test3Clus.m
+% Tests the KmeansCore function with 3 clusters
+
+%% Code (Original)
+% loads in data
+   load threeClusTest.mat
+
+% Sets up parameter Struct
+   Par.nClus = 3;
+   Par.maxIter = 100;
+   Par.isMedian = false;
+   
+% Calls KmeansCore
+   ClusInfo = KmeansCore(data2d,Par);
+   
+% plots the true clusters vs the new clusters on different subplots
+   subplot(2, 2, 1)
+   gscatter(data2d(1,:),data2d(2,:),trueCluster)
+   title("True Clusters");
+   xlabel("Feature 1")
+   ylabel("Feature 2")
+   
+   subplot(2, 2, 2)
+   gscatter(data2d(1,:),data2d(2,:),ClusInfo.clusIds)
+   title("Calculated Clusters");
+   xlabel("Feature 1")
+   ylabel("Feature 2")
+
+ %% Code (Wrapper)
+ 
+   [GoodClusInfo,BadClusInfo] = KmeansWrapper(data2d,Par,20);
+ 
+   subplot(2, 2, 3)
+   gscatter(data2d(1,:),data2d(2,:),GoodClusInfo.clusIds)
+   title("Good Clus Info");
+   xlabel("Feature 1")
+   ylabel("Feature 2")
+   
+   subplot(2, 2, 4)
+   gscatter(data2d(1,:),data2d(2,:),BadClusInfo.clusIds)
+   title("Bad Clus Info");
+   xlabel("Feature 1")
+   ylabel("Feature 2")
+   
+%% Discussion #1
+% The accuracy of the clusters depends heavily on the initial
+% cluster guesses. If two of the guesses are too close to the
+% center of one cluster, then the data around the cluster
+% that did not recieve a close center guess will be randomly
+% split towards different clusters, heavily affecting the 
+% makeup of the clusters and skewing the clusters away from the
+% true data groupings. The colors of the data groupings will
+% vary depending on the order of the inital centers of the 
+% clusters in the centeredVecs vector
+
+%% Discussion #2
+% The Good Clus Info tends to match the true clusters much more
+% consistently than the randomly calculated cluster. However,
+% the Bad Clus info is almost always terrible, with the 
+% clusters rarely ever matching the true clusters. It is possible
+% for the Good Clus info to still be pretty unevenly matched
+% depending on the accuracy for the intial guesses, but it is 
+% very unlikely
+</pre><pre class="codeoutput error">Cannot find an exact (case-sensitive) match for 'Test3clus'
+
+The closest match is: Test3Clus in /Users/Pippa/Documents/MATLAB/HW 10/Test3Clus.m
+
+
+Error in HW10_published (line 22)
+Test3clus
+</pre><h2 id="10">TestMNIST</h2><pre class="codeinput">type(<span class="string">"TestMNIST.m"</span>)
+TestMNIST
+</pre><p class="footer"><br><a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2018b</a><br></p></div><!--
+##### SOURCE BEGIN #####
+% Pippa Hodgkins
+% ES2 HW10
+% 24-Apr-2019
+
+
+%% KmeansCore
+type("KmeansCore.m")
+%% InitializeCenters
+type("InitializeCenters.m")
+%% ComputeDistance
+type("ComputeDistance.m")
+%% ReassignClusters
+type("ReassignClusters.m")
+%% GetSummedDistances
+type("GetSummedDistances.m")
+%% UpdateClusterCenters
+type("UpdateClusterCenters.m")
+%% KmeansWrapper
+type("KmeansWrapper.m")
+%% Test3clus
+type("Test3clus.m")
+Test3clus
+%% TestMNIST
+type("TestMNIST.m")
+TestMNIST
+
+##### SOURCE END #####
+--></body></html>
